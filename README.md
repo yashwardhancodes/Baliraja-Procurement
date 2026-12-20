@@ -1,6 +1,6 @@
 # Baliraja Farm Fresh — supplier information form
 
-One form, three ways to run it. The field list lives in `public/fields.js`; change it there and the form, server checks and CSV export all follow.
+Two sheets in one page: **Frozen vegetables** (default) and **Spices** (`?form=spices`), switched from the header. Field lists live in `public/fields.js` (vegetables) and `public/spice-fields.js` (spices); change them there and the form, server checks and CSV export all follow. Both are stored in one table, told apart by its `form` column.
 
 ## Option A — Supabase (database) + Render (API) + Vercel (frontend)
 

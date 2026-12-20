@@ -13,7 +13,8 @@
 const path = require("path");
 const express = require("express");
 const { Pool } = require("pg");
-const SECTIONS = require("./public/fields.js");
+// One field list per form: frozen vegetables and spices.
+const FORM_SECTIONS = { veg: require("./public/fields.js"), spices: require("./public/spice-fields.js") };
 
 const { DATABASE_URL, ADMIN_KEY, PORT = 3000 } = process.env;
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim().replace(/\/+$/, "")).filter(Boolean);
@@ -30,7 +31,8 @@ const pool = new Pool({
 });
 pool.on("error", e => console.error("Postgres pool error", e.message));
 
-const FIELDS = SECTIONS.flatMap(s => s.fields.map(([id, label, type, extra]) => ({ id, label: label.replace(/\*$/, ""), req: label.endsWith("*"), type, extra })));
+const toFields = sections => sections.flatMap(s => s.fields.map(([id, label, type, extra]) => ({ id, label: label.replace(/\*$/, ""), req: label.endsWith("*"), type, extra })));
+const FORMS = Object.fromEntries(Object.entries(FORM_SECTIONS).map(([k, v]) => [k, toFields(v)]));
 
 async function migrate() {
   await pool.query(`
@@ -48,14 +50,17 @@ async function migrate() {
     );
     CREATE INDEX IF NOT EXISTS supplier_submissions_product_idx  ON supplier_submissions (lower(product));
     CREATE INDEX IF NOT EXISTS supplier_submissions_supplier_idx ON supplier_submissions (lower(supplier));
+    -- Which form the entry came from. Entries made before the spice form existed are vegetables.
+    ALTER TABLE supplier_submissions ADD COLUMN IF NOT EXISTS form TEXT NOT NULL DEFAULT 'veg';
+    CREATE INDEX IF NOT EXISTS supplier_submissions_form_idx ON supplier_submissions (form, created_at DESC);
   `);
 }
 
 // Keep only known fields, with the right shape, and check the required ones.
-function clean(input) {
+function clean(input, fields) {
   if (!input || typeof input !== "object") return { error: "Missing data" };
   const out = {}, missing = [];
-  for (const f of FIELDS) {
+  for (const f of fields) {
     let v = input[f.id];
     if (f.type === "m") v = Array.isArray(v) ? v.filter(x => typeof x === "string" && f.extra.includes(x)) : [];
     else if (f.type === "sign") v = v === true;
@@ -113,13 +118,16 @@ app.use(express.static(path.join(__dirname, "public")));
 app.get("/healthz", (req, res) => res.send("ok"));
 
 app.post("/api/submissions", rateLimit, async (req, res) => {
-  const { data, error } = clean(req.body && req.body.data);
+  const form = (req.body && req.body.form) || "veg"; // older pages send no form: those are vegetables
+  if (!FORMS[form]) return res.status(400).json({ error: "Unknown form" });
+  const { data, error } = clean(req.body.data, FORMS[form]);
   if (error) return res.status(400).json({ error });
+  const price = data.price_kg ?? data.whole_price_kg ?? data.powder_price_kg ?? null;
   try {
     const { rows } = await pool.query(
-      `INSERT INTO supplier_submissions (product, supplier, mobile, state, price_kg, employee, entry_date, data)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id, created_at`,
-      [data.product, data.supplier, data.mobile, data.state || null, data.price_kg, data.employee_name, data.entry_date || null, data]
+      `INSERT INTO supplier_submissions (form, product, supplier, mobile, state, price_kg, employee, entry_date, data)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING id, created_at`,
+      [form, data.product, data.supplier, data.mobile, data.state || null, price, data.employee_name, data.entry_date || null, data]
     );
     res.status(201).json(rows[0]);
   } catch (e) { console.error(e); res.status(500).json({ error: "Couldn't save. Try again." }); }
@@ -127,7 +135,11 @@ app.post("/api/submissions", rateLimit, async (req, res) => {
 
 app.get("/api/submissions", requireAdmin, async (req, res) => {
   try {
-    const { rows } = await pool.query(`SELECT id, created_at, data FROM supplier_submissions ORDER BY created_at DESC LIMIT 2000`);
+    const form = req.query.form;
+    if (form && !FORMS[form]) return res.status(400).json({ error: "Unknown form" });
+    const { rows } = form
+      ? await pool.query(`SELECT id, form, created_at, data FROM supplier_submissions WHERE form = $1 ORDER BY created_at DESC LIMIT 2000`, [form])
+      : await pool.query(`SELECT id, form, created_at, data FROM supplier_submissions ORDER BY created_at DESC LIMIT 2000`);
     res.json(rows);
   } catch (e) { console.error(e); res.status(500).json({ error: "Couldn't load" }); }
 });

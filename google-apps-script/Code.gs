@@ -7,12 +7,13 @@
  *      Execute as: Me
  *      Who has access: Anyone
  * 3. Copy the web app URL (ends in /exec).
- * 4. In public/index.html set: const CONFIG = { appsScriptUrl: "<that URL>" };
+ * 4. In public/config.js set: appsScriptUrl: "<that URL>"
  * 5. Host the public/ folder anywhere static (Render Static Site, Netlify, GitHub Pages).
- * Each submission becomes one row in the "Submissions" tab. Headers are created automatically.
+ * Each submission becomes one row: vegetables in the "Submissions" tab, spices in "Spice submissions".
+ * Headers are created automatically.
  */
 
-const SHEET_NAME = "Submissions";
+const SHEET_NAMES = { veg: "Submissions", spices: "Spice submissions" };
 const REQUIRED = ["product", "supplier", "mobile", "employee_name", "entry_date"];
 
 function doPost(e) {
@@ -20,10 +21,12 @@ function doPost(e) {
   lock.waitLock(10000);
   try {
     const data = JSON.parse(e.postData.contents || "{}");
+    const sheetName = SHEET_NAMES[data.form] || SHEET_NAMES.veg;
+    delete data.form;
     for (const k of REQUIRED) if (!data[k]) return json({ ok: false, error: "Missing " + k });
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    const sh = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
 
     let headers = sh.getLastRow() ? sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0] : [];
     if (!headers.length) headers = ["submitted_at"];
