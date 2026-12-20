@@ -4,6 +4,6 @@
    - Served by the Node server itself (same origin): leave apiBase as "".
    - No-backend Google Sheets version: paste the Apps Script /exec URL into appsScriptUrl. */
 window.APP_CONFIG = {
-  apiBase: "",
+  apiBase: "https://baliraja-procurement.onrender.com",
   appsScriptUrl: ""
 };
