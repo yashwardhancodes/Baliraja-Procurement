@@ -2,19 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baliraja supplier sheet</title>
-<meta name="claude:search" content="A supplier information form for frozen vegetables, used by field staff to record one supplier per entry: raw material, processing charges, finished rates, packaging, logistics, availability, quality documents and commercial terms. Entries are saved and listed in a searchable submissions table with CSV copy. Looks like a clean mobile-friendly form under a deep green header band.">
+<meta name="theme-color" id="themeColor" content="#14532d">
+<meta name="claude:search" content="Supplier information forms for Baliraja Farm Fresh, in English or Marathi: a frozen vegetables sheet (green) and a spices sheet (warm chilli and turmeric colours). Field staff record one supplier per entry: raw material, quality, processing charges, finished rates, packaging, logistics and documents. Entries are listed in a searchable submissions table with CSV export. Mobile-friendly form under a coloured header band.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--soft:light-dark(#f1f7f3,#16241c);--line:light-dark(#d5e3da,#2a3d31);--ink:light-dark(#11241a,#e6f0e9);--mute:light-dark(#516357,#9fb3a6);--leaf:light-dark(#14532d,#0b3a1f);--acc:light-dark(#d9480f,#ff7a3d);--ok:light-dark(#166534,#4ade80)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--soft:light-dark(#f1f7f3,#16241c);--line:light-dark(#d5e3da,#2a3d31);--ink:light-dark(#11241a,#e6f0e9);--mute:light-dark(#516357,#9fb3a6);--leaf:light-dark(#14532d,#0b3a1f);--leaf2:light-dark(#166534,#0f4527);--acc:light-dark(#d9480f,#ff7a3d);--on-acc:light-dark(#ffffff,#1a0f08);--ok:light-dark(#166534,#4ade80);--hi:light-dark(#14532d,#4ade80)}
+/* Spices: chilli red header, turmeric/saffron accents, warm paper background */
+:root[data-kind=spices]{--bg:light-dark(#fffaf3,#170f0b);--soft:light-dark(#fbefdf,#25180f);--line:light-dark(#ecd5b8,#43301f);--ink:light-dark(#2b170d,#f5e8dc);--mute:light-dark(#77553f,#c2a690);--leaf:light-dark(#7c1d12,#5c170d);--leaf2:light-dark(#a3330f,#7a2410);--acc:light-dark(#b45309,#f5a524);--ok:light-dark(#166534,#4ade80);--hi:light-dark(#9a3412,#f5a524)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;margin:0}
-.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.15;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
 button,input,select,textarea{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -23,83 +27,116 @@ button,input,select,textarea{font:inherit;color:inherit}
 <body>
 
 <style>
-header{background:var(--leaf);color:#fff;padding:22px 0 0}
-header .brand{font-weight:700;letter-spacing:.02em;opacity:.85;font-size:15px}
-header h1{font-size:clamp(30px,6vw,46px);font-weight:800;margin:4px 0 6px}
-header p{margin:0 0 16px;opacity:.9;max-width:60ch}
+header{position:relative;background:linear-gradient(135deg,var(--leaf),var(--leaf2));color:#fff;padding:18px 0 0}
+:root[data-kind=spices] header::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#f2b705,#e8731c,#c2261a,#f2b705)}
+header .top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header .brand{font-weight:700;letter-spacing:.06em;opacity:.9;font-size:14px}
+header h1{font-size:clamp(26px,6vw,44px);font-weight:800;margin:14px 0 6px}
+header p{margin:0 0 16px;opacity:.92;max-width:62ch}
+.pill{display:inline-flex;gap:3px;padding:3px;border-radius:12px;background:rgba(255,255,255,.14)}
+.pill a,.pill button{color:#fff;text-decoration:none;border:0;background:transparent;font-weight:700;font-size:15px;padding:6px 14px;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:9px;cursor:pointer;opacity:.85}
+.pill [aria-current=page],.pill [aria-pressed=true]{background:#fff;color:var(--leaf);opacity:1}
+.lang button{font-size:14px;min-height:36px;padding:4px 12px}
+.kinds{margin-top:12px}
+.kinds a::before{content:"";width:10px;height:10px;border-radius:50%;margin-inline-end:8px;background:#4ade80;box-shadow:0 0 0 2px rgba(255,255,255,.5)}
+.kinds #kind-spices::before{background:#f2a20c}
 .tabs{display:flex;gap:4px}
-.tabs button{background:transparent;border:0;color:#fff;padding:10px 18px;min-height:44px;border-radius:10px 10px 0 0;font-weight:700;cursor:pointer;opacity:.8}
+.tabs button{background:transparent;border:0;color:#fff;padding:10px 18px;min-height:46px;border-radius:10px 10px 0 0;font-weight:700;cursor:pointer;opacity:.82}
 .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
-.kinds{display:inline-flex;gap:4px;margin-top:12px;padding:4px;border-radius:12px;background:rgba(255,255,255,.12)}
-.kinds a{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:8px 16px;min-height:40px;display:flex;align-items:center;border-radius:9px;opacity:.85}
-.kinds a[aria-current=page]{background:#fff;color:var(--leaf);opacity:1}
+@media (max-width:600px){
+  header{padding-top:14px}
+  header h1{margin-top:12px}
+  header p{font-size:15px;line-height:1.5}
+  .kinds{display:flex;width:100%}
+  .kinds a{flex:1;padding-inline:8px}
+  .tabs button{flex:1;padding-inline:8px}
+}
 </style>
 <header>
   <div class="wrap">
-    <div class="brand">BALIRAJA FARM FRESH</div>
-    <nav class="kinds" aria-label="Which sheet">
-      <a href="?form=veg" id="kind-veg">Frozen vegetables</a>
-      <a href="?form=spices" id="kind-spices">Spices</a>
+    <div class="top">
+      <div class="brand">BALIRAJA FARM FRESH</div>
+      <div class="pill lang" role="group" aria-label="Language / भाषा">
+        <button type="button" id="lang-en" lang="en">English</button>
+        <button type="button" id="lang-mr" lang="mr">मराठी</button>
+      </div>
+    </div>
+    <nav class="pill kinds" aria-label="Sheet">
+      <a href="?form=veg" id="kind-veg" data-t="Frozen vegetables">Frozen vegetables</a>
+      <a href="?form=spices" id="kind-spices" data-t="Spices">Spices</a>
     </nav>
-    <h1 id="title">Frozen vegetables supplier sheet</h1>
-    <p id="intro">One entry for each supplier. Don't combine different suppliers in one entry. Your answers are saved as a draft on this device until you submit.</p>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
     <div class="tabs" role="tablist">
-      <button id="tabForm" role="tab" aria-selected="true">New entry</button>
-      <button id="tabList" role="tab" aria-selected="false">Submissions <span id="count"></span></button>
+      <button id="tabForm" role="tab" aria-selected="true" data-t="New entry">New entry</button>
+      <button id="tabList" role="tab" aria-selected="false"><span data-t="Submissions">Submissions</span> <span id="count"></span></button>
     </div>
   </div>
 </header>
 
 <style>
-.chips{display:flex;gap:8px;padding:14px 16px;max-width:980px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.chips{display:flex;gap:8px;padding:14px 16px;max-width:980px;margin:0 auto;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+.chips::-webkit-scrollbar{display:none}
 .chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;white-space:nowrap}
 .chips a.done{border-color:var(--ok);color:var(--ok)}
-section.sec{padding:22px 0 8px;border-top:1px solid var(--line)}
-section.sec h2{font-size:24px;font-weight:800;margin-bottom:14px;display:flex;gap:10px;align-items:baseline}
+section.sec{padding:22px 0 8px;border-top:1px solid var(--line);scroll-margin-top:64px}
+section.sec h2{font-size:24px;font-weight:800;margin-bottom:14px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;color:var(--hi)}
 section.sec h2 small{font-size:14px;font-weight:600;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px 18px}
-.f{display:flex;flex-direction:column;gap:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px 18px}
+.f{display:flex;flex-direction:column;gap:5px}
 .f.wide{grid-column:1/-1}
 .f>label,.f>.lab{font-weight:600;font-size:15px}
 .req{color:var(--acc)}
 .in{display:flex;align-items:stretch;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
 .in:focus-within{border-color:var(--acc)}
-.in input,.in select,.in textarea{flex:1;border:0;background:transparent;padding:10px 12px;font-size:16px;min-height:46px;outline:none;width:100%}
-.in textarea{min-height:90px;resize:vertical}
+.in input,.in select,.in textarea{flex:1;border:0;background:transparent;padding:10px 12px;font-size:16px;min-height:48px;outline:none;width:100%}
+.in select{appearance:auto}
+.in textarea{min-height:96px;resize:vertical}
 .in .u{display:flex;align-items:center;padding:0 12px;background:var(--soft);color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label{min-height:44px;min-width:64px;display:flex;align-items:center;justify-content:center;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;user-select:none}
+.seg label{min-height:46px;min-width:68px;display:flex;align-items:center;justify-content:center;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600;user-select:none;background:var(--bg)}
 .seg input:checked+label{background:var(--leaf);border-color:var(--leaf);color:#fff}
 .seg input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}
-.sign{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px dashed var(--line);border-radius:10px;cursor:pointer}
-.sign input{width:22px;height:22px;margin-top:2px;accent-color:var(--leaf)}
+.sign{display:flex;gap:12px;align-items:flex-start;padding:14px;border:1.5px dashed var(--line);border-radius:10px;cursor:pointer}
+.sign input{width:24px;height:24px;margin-top:2px;flex:none;accent-color:var(--leaf)}
 .f.bad .in,.f.bad .sign{border-color:var(--acc)}
 .f .err{color:var(--acc);font-size:13px;display:none}
 .f.bad .err{display:block}
+@media (max-width:600px){
+  section.sec h2{font-size:21px}
+  .seg label{min-width:56px;padding:0 12px;flex:1 0 auto}
+  .seg.months label{flex:0 0 calc(25% - 6px);min-width:0;padding:0}
+}
 </style>
 <main id="formView">
   <nav class="chips" id="chips" aria-label="Sections"></nav>
   <form id="f" class="wrap" novalidate></form>
 
   <style>
-  .bar{position:sticky;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);margin-top:24px}
+  .bar{position:sticky;bottom:0;z-index:2;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);margin-top:24px;padding-bottom:env(safe-area-inset-bottom)}
   .bar .wrap{display:flex;gap:12px;align-items:center;padding-block:12px;flex-wrap:wrap}
   .meter{flex:1 1 180px}
   .meter b{font-size:14px;color:var(--mute);font-weight:600}
   .track{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin-top:4px}
-  .track i{display:block;height:100%;width:0;background:var(--leaf);transition:width .3s}
-  .btn{min-height:48px;padding:0 22px;border-radius:12px;border:0;background:var(--acc);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+  .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--acc));transition:width .3s}
+  .btn{min-height:50px;padding:0 22px;border-radius:12px;border:0;background:var(--acc);color:var(--on-acc);font-weight:800;font-size:17px;cursor:pointer}
   .btn:disabled{opacity:.6;cursor:wait}
-  .ghost{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-weight:600;cursor:pointer}
+  .ghost{min-height:46px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-weight:600;cursor:pointer}
   #msg{flex-basis:100%;margin:0;font-weight:600}
+  #msg:empty{display:none}
   #msg.e{color:var(--acc)}#msg.o{color:var(--ok)}
+  @media (max-width:600px){
+    .bar .wrap{gap:8px;padding-block:10px}
+    .meter{flex-basis:100%}
+    .btn{flex:1}
+  }
   </style>
   <div class="bar">
     <div class="wrap">
-      <div class="meter"><b id="prog">0 answered</b><div class="track"><i id="track"></i></div></div>
-      <button type="button" class="ghost" id="clear">Clear form</button>
-      <button type="submit" form="f" class="btn" id="submit">Submit entry</button>
+      <div class="meter"><b id="prog"></b><div class="track"><i id="track"></i></div></div>
+      <button type="button" class="ghost" id="clear" data-t="Clear form">Clear form</button>
+      <button type="submit" form="f" class="btn" id="submit" data-t="Submit entry">Submit entry</button>
       <p id="msg" role="status"></p>
     </div>
   </div>
@@ -118,24 +155,22 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 .empty{padding:28px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:12px}
 #detail{margin-top:18px;border:1.5px solid var(--line);border-radius:14px;padding:18px}
 #detail h3{font-size:24px;font-weight:800}
-#detail h4{margin:18px 0 6px;font-size:16px;color:var(--leaf)}
-:root[data-theme=dark] #detail h4{color:var(--ok)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #detail h4{color:var(--ok)}}
+#detail h4{margin:18px 0 6px;font-size:16px;color:var(--hi)}
 #detail dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;margin:0}
 #detail dt{color:var(--mute);font-size:14px}#detail dd{margin:0;font-weight:600}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}#detail dl{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}#detail{padding:14px}#detail dl{grid-template-columns:1fr}#detail dd{margin-bottom:6px}.tools .ghost{flex:1}}
 </style>
 <main id="listView" class="wrap" hidden>
   <div id="keyBox" class="tools" hidden>
-    <div class="in"><input id="adminPass" type="password" autocomplete="off" placeholder="Admin key (ADMIN_KEY on the server)" aria-label="Admin key"></div>
-    <button class="ghost" id="loadList" type="button">Load submissions</button>
+    <div class="in"><input id="adminPass" type="password" autocomplete="off" data-tp="Admin key (ADMIN_KEY on the server)" aria-label="Admin key"></div>
+    <button class="ghost" id="loadList" type="button" data-t="Load submissions">Load submissions</button>
   </div>
   <div class="tools">
-    <div class="in"><input id="q" type="search" placeholder="Search product, supplier, place, employee" aria-label="Search submissions"></div>
-    <button class="ghost" id="copyCsv" type="button">Copy as CSV</button>
-    <button class="ghost" id="dlCsv" type="button" hidden>Download CSV</button>
+    <div class="in"><input id="q" type="search" data-tp="Search product, supplier, place, employee" aria-label="Search submissions"></div>
+    <button class="ghost" id="copyCsv" type="button" data-t="Copy as CSV">Copy as CSV</button>
+    <button class="ghost" id="dlCsv" type="button" data-t="Download CSV" hidden>Download CSV</button>
   </div>
-  <p id="listMsg" class="empty">Loading submissions…</p>
+  <p id="listMsg" class="empty"></p>
   <div class="scroll"><table class="stack" id="tbl" hidden>
     <thead><tr id="thead"></tr></thead>
     <tbody id="rows"></tbody>
@@ -146,56 +181,79 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 <script src="config.js"></script>
 <script src="fields.js"></script>
 <script src="spice-fields.js"></script>
+<script src="i18n.js"></script>
 <script>
 {
 /* ---- Settings live in config.js (backend URL, or Apps Script URL for the Google Sheets version) ---- */
 const CONFIG = Object.assign({ apiBase: "", appsScriptUrl: "" }, window.APP_CONFIG);
 const API = String(CONFIG.apiBase || "").replace(/\/+$/, "");
-
-/* ---- Which sheet: frozen vegetables (default) or spices, from ?form=spices ---- */
-const FORM = new URLSearchParams(location.search).get("form") === "spices" ? "spices" : "veg";
-const loc = r => [r.city || r.supplier_location, r.state].filter(Boolean).join(", ");
-const KIND = {
-  veg: { sections: window.SECTIONS, title: "Frozen vegetables supplier sheet", what: "product",
-    intro: "One entry for each supplier. Don't combine different suppliers in one entry. Your answers are saved as a draft on this device until you submit.",
-    cols: [["Product", r => r.product], ["Supplier", r => r.supplier], ["Location", loc], ["₹/kg", r => r.price_kg, 1], ["Ready stock (MT)", r => r.ready_stock_mt, 1], ["Employee", r => r.employee_name]] },
-  spices: { sections: window.SPICE_SECTIONS, title: "Spice supplier sheet", what: "spice",
-    intro: "One entry for each supplier and spice. Moisture, purity, cleaning, grinding and lab results drive the price, so fill the quality section carefully. Your answers are saved as a draft on this device until you submit.",
-    cols: [["Spice", r => r.product], ["Supplier", r => r.supplier], ["Location", loc], ["Whole ₹/kg", r => r.whole_price_kg, 1], ["Powder ₹/kg", r => r.powder_price_kg, 1], ["Stock (MT)", r => r.stock_mt, 1], ["Employee", r => r.employee_name]] }
-}[FORM];
-const S = KIND.sections, $ = id => document.getElementById(id);
-$("title").textContent = KIND.title; $("intro").textContent = KIND.intro;
-document.title = "Baliraja " + KIND.title.toLowerCase();
-$("kind-" + FORM).setAttribute("aria-current", "page");
-$("thead").innerHTML = ["Date", ...KIND.cols.map(c => c[0])].map(h => `<th>${h}</th>`).join("");
-const ALL = S.flatMap(s => s.fields.map(f => ({ id: f[0], label: f[1].replace(/\*$/, ""), req: /\*$/.test(f[1]), type: f[2], x: f[3], sec: s.id })));
+const $ = id => document.getElementById(id);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const mode = window.claude?.use ? "artifact" : CONFIG.appsScriptUrl ? "sheets" : "server";
 
+/* ---- Which sheet: frozen vegetables (default) or spices, from ?form=spices ---- */
+const FORM = new URLSearchParams(location.search).get("form") === "spices" ? "spices" : "veg";
+document.documentElement.dataset.kind = FORM;
+$("themeColor").content = FORM === "spices" ? "#7c1d12" : "#14532d";
+const loc = r => [r.city || r.supplier_location, r.state].filter(Boolean).join(", ");
+const KIND = {
+  veg: { sections: window.SECTIONS, title: "Frozen vegetables supplier sheet",
+    intro: "One entry for each supplier. Don't combine different suppliers in one entry. Your answers are saved as a draft on this device until you submit.",
+    cols: [["Product", r => r.product], ["Supplier", r => r.supplier], ["Location", loc], ["₹/kg", r => r.price_kg, 1], ["Ready stock (MT)", r => r.ready_stock_mt, 1], ["Employee", r => r.employee_name]] },
+  spices: { sections: window.SPICE_SECTIONS, title: "Spice supplier sheet",
+    intro: "One entry for each supplier and spice. Moisture, purity, cleaning, grinding and lab results drive the price, so fill the quality section carefully. Your answers are saved as a draft on this device until you submit.",
+    cols: [["Spice", r => r.product], ["Supplier", r => r.supplier], ["Location", loc], ["Whole ₹/kg", r => r.whole_price_kg, 1], ["Powder ₹/kg", r => r.powder_price_kg, 1], ["Stock (MT)", r => r.stock_mt, 1], ["Employee", r => r.employee_name]] }
+}[FORM];
+const S = KIND.sections;
+const ALL = S.flatMap(s => s.fields.map(f => ({ id: f[0], label: f[1].replace(/\*$/, ""), req: /\*$/.test(f[1]), type: f[2], x: f[3], sec: s.id })));
+
+/* ---- Language: English or Marathi (i18n.js). Saved answers always stay in English. ---- */
+const MR = window.I18N_MR || {};
+let LANG = "en";
+try { LANG = localStorage.getItem("blf-lang") === "mr" ? "mr" : "en"; } catch (e) {}
+const urlLang = new URLSearchParams(location.search).get("lang"); // ?lang=mr in a shared link opens in Marathi
+if (urlLang === "mr" || urlLang === "en") { LANG = urlLang; try { localStorage.setItem("blf-lang", LANG); } catch (e) {} }
+const mr = () => LANG === "mr";
+const T = (s, v) => { let o = (mr() && MR.ui?.[s]) || s; if (v) o = o.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? ""); return o; };
+const L = f => (mr() && MR[FORM]?.f?.[f.id]) || f.label;
+const SEC = s => (mr() && MR[FORM]?.s?.[s.id]) || s.title;
+const O = o => (mr() && MR.opt?.[o]) || o;
+const U = u => (mr() && MR.units?.[u]) || u;
+
 /* ---- Build the form ---- */
 function fieldHtml(f) {
-  const id = "f_" + f.id, lab = esc(f.label) + (f.req ? ' <span class="req">*</span>' : "");
-  const err = f.req ? '<span class="err">Required</span>' : "";
-  if (f.type === "yn") return `<div class="f" data-f="${f.id}"><span class="lab">${lab}</span><div class="seg" role="radiogroup">
-    <input type="radio" name="${f.id}" id="${id}_y" value="Yes"><label for="${id}_y">Yes</label>
-    <input type="radio" name="${f.id}" id="${id}_n" value="No"><label for="${id}_n">No</label></div>${err}</div>`;
-  if (f.type === "m") return `<div class="f wide" data-f="${f.id}"><span class="lab">${lab}</span><div class="seg">${f.x.map((o, i) =>
-    `<input type="checkbox" name="${f.id}" id="${id}_${i}" value="${esc(o)}"><label for="${id}_${i}">${esc(o)}</label>`).join("")}</div>${err}</div>`;
+  const id = "f_" + f.id, lab = esc(L(f)) + (f.req ? ' <span class="req">*</span>' : "");
+  const err = `<span class="err">${esc(T(f.type === "tel" ? "Enter a valid 10-digit mobile number" : "Required"))}</span>`;
+  if (f.type === "yn") return `<div class="f" data-f="${f.id}"><span class="lab" id="${id}_l">${lab}</span><div class="seg" role="radiogroup" aria-labelledby="${id}_l">
+    <input type="radio" name="${f.id}" id="${id}_y" value="Yes"><label for="${id}_y">${esc(T("Yes"))}</label>
+    <input type="radio" name="${f.id}" id="${id}_n" value="No"><label for="${id}_n">${esc(T("No"))}</label></div>${err}</div>`;
+  if (f.type === "m") return `<div class="f wide" data-f="${f.id}"><span class="lab" id="${id}_l">${lab}</span><div class="seg${f.x.length === 12 ? " months" : ""}" role="group" aria-labelledby="${id}_l">${f.x.map((o, i) =>
+    `<input type="checkbox" name="${f.id}" id="${id}_${i}" value="${esc(o)}"><label for="${id}_${i}">${esc(O(o))}</label>`).join("")}</div>${err}</div>`;
   if (f.type === "sign") return `<div class="f wide" data-f="${f.id}"><label class="sign" for="${id}"><input type="checkbox" id="${id}"><span>${lab}</span></label>${err}</div>`;
   let ctl;
-  if (f.type === "s") ctl = `<select id="${id}"><option value="">Select…</option>${f.x.map(o => `<option>${esc(o)}</option>`).join("")}</select>`;
+  if (f.type === "s") ctl = `<select id="${id}"><option value="">${esc(T("Select…"))}</option>${f.x.map(o => `<option value="${esc(o)}">${esc(O(o))}</option>`).join("")}</select>`;
   else if (f.type === "ta") ctl = `<textarea id="${id}"></textarea>`;
   else if (f.type === "n") ctl = `<input id="${id}" type="number" inputmode="decimal" step="any" min="0">`;
-  else if (f.type === "tel") ctl = `<input id="${id}" type="tel" inputmode="tel" autocomplete="off" placeholder="10-digit mobile">`;
+  else if (f.type === "tel") ctl = `<input id="${id}" type="tel" inputmode="tel" autocomplete="off" placeholder="${esc(T("10-digit mobile"))}">`;
   else if (f.type === "d") ctl = `<input id="${id}" type="date">`;
   else ctl = `<input id="${id}" type="text" autocomplete="off">`;
-  const unit = f.type === "n" && f.x ? `<span class="u">${esc(f.x)}</span>` : "";
+  const unit = f.type === "n" && f.x ? `<span class="u">${esc(U(f.x))}</span>` : "";
   return `<div class="f${f.type === "ta" ? " wide" : ""}" data-f="${f.id}"><label for="${id}">${lab}</label><div class="in">${ctl}${unit}</div>${err}</div>`;
 }
-$("f").innerHTML = S.map((s, i) => `<section class="sec" id="s-${s.id}"><h2>${i + 1}. ${esc(s.title)} <small id="c-${s.id}"></small></h2>
-  <div class="grid">${ALL.filter(f => f.sec === s.id).map(fieldHtml).join("")}</div></section>`).join("");
-$("chips").innerHTML = S.map((s, i) => `<a href="#s-${s.id}" id="chip-${s.id}">${i + 1}. ${esc(s.title)}</a>`).join("");
+function render() {
+  document.documentElement.lang = LANG;
+  $("title").textContent = T(KIND.title); $("intro").textContent = T(KIND.intro);
+  document.title = "Baliraja · " + T(KIND.title);
+  $("kind-" + FORM).setAttribute("aria-current", "page");
+  $("lang-en").setAttribute("aria-pressed", !mr()); $("lang-mr").setAttribute("aria-pressed", mr());
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = T(e.dataset.t));
+  document.querySelectorAll("[data-tp]").forEach(e => e.placeholder = T(e.dataset.tp));
+  $("thead").innerHTML = ["Date", ...KIND.cols.map(c => c[0])].map(h => `<th>${esc(T(h))}</th>`).join("");
+  $("f").innerHTML = S.map((s, i) => `<section class="sec" id="s-${s.id}"><h2>${i + 1}. ${esc(SEC(s))} <small id="c-${s.id}"></small></h2>
+    <div class="grid">${ALL.filter(f => f.sec === s.id).map(fieldHtml).join("")}</div></section>`).join("");
+  $("chips").innerHTML = S.map((s, i) => `<a href="#s-${s.id}" id="chip-${s.id}">${i + 1}. ${esc(SEC(s))}</a>`).join("");
+}
 
 /* ---- Read / write values ---- */
 function getVal(f) {
@@ -220,39 +278,55 @@ function progress() {
   const d = collect(); let n = 0;
   S.forEach(s => {
     const fs = ALL.filter(f => f.sec === s.id), k = fs.filter(f => filled(d[f.id])).length; n += k;
-    $("c-" + s.id).textContent = k + " of " + fs.length;
+    $("c-" + s.id).textContent = T("{k} of {n}", { k, n: fs.length });
     $("chip-" + s.id).classList.toggle("done", k === fs.length);
   });
-  $("prog").textContent = n + " of " + ALL.length + " answered";
+  $("prog").textContent = T("{n} of {t} answered", { n, t: ALL.length });
   $("track").style.width = (100 * n / ALL.length) + "%";
 }
 
 /* ---- Draft on this device ---- */
 const DRAFT = FORM === "veg" ? "baliraja-supplier-draft" : "baliraja-supplier-draft-" + FORM;
+const dateField = ALL.find(f => f.id === "entry_date");
 let t;
 function saveDraft() { clearTimeout(t); t = setTimeout(() => { try { localStorage.setItem(DRAFT, JSON.stringify(collect())); } catch (e) {} }, 400); }
 function loadDraft() { try { const d = JSON.parse(localStorage.getItem(DRAFT) || "null"); if (d) ALL.forEach(f => f.id in d && setVal(f, d[f.id])); } catch (e) {} }
-function resetForm() { ALL.forEach(f => setVal(f, f.type === "m" ? [] : "")); setVal(ALL.find(f => f.id === "entry_date"), today()); try { localStorage.removeItem(DRAFT); } catch (e) {} document.querySelectorAll(".f.bad").forEach(e => e.classList.remove("bad")); progress(); }
-setVal(ALL.find(f => f.id === "entry_date"), today());
+function resetForm() { ALL.forEach(f => setVal(f, f.type === "m" ? [] : "")); setVal(dateField, today()); try { localStorage.removeItem(DRAFT); } catch (e) {} document.querySelectorAll(".f.bad").forEach(e => e.classList.remove("bad")); progress(); }
+function say(text, cls) { $("msg").textContent = text; $("msg").className = cls || ""; }
+
+render();
+setVal(dateField, today());
 loadDraft(); progress();
 $("f").addEventListener("input", () => { progress(); saveDraft(); });
 $("f").addEventListener("change", e => e.target.closest(".f")?.classList.remove("bad"));
 $("clear").addEventListener("click", () => {
-  if ($("clear").dataset.sure) { delete $("clear").dataset.sure; $("clear").textContent = "Clear form"; resetForm(); say("Form cleared.", "o"); }
-  else { $("clear").dataset.sure = 1; $("clear").textContent = "Tap again to clear"; setTimeout(() => { delete $("clear").dataset.sure; $("clear").textContent = "Clear form"; }, 3000); }
+  const b = $("clear");
+  if (b.dataset.sure) { delete b.dataset.sure; b.textContent = T("Clear form"); resetForm(); say(T("Form cleared."), "o"); }
+  else { b.dataset.sure = 1; b.textContent = T("Tap again to clear"); setTimeout(() => { delete b.dataset.sure; b.textContent = T("Clear form"); }, 3000); }
 });
-function say(text, cls) { $("msg").textContent = text; $("msg").className = cls || ""; }
+
+/* ---- Switch language, keeping what has been typed ---- */
+function setLang(l) {
+  if (l === LANG) return;
+  const d = collect();
+  LANG = l; try { localStorage.setItem("blf-lang", l); } catch (e) {}
+  render(); ALL.forEach(f => setVal(f, d[f.id])); progress(); say("");
+  if (!$("listView").hidden) { $("detail").hidden = true; if (rows.length) draw(); }
+}
+$("lang-en").addEventListener("click", () => setLang("en"));
+$("lang-mr").addEventListener("click", () => setLang("mr"));
 
 /* ---- Validate and submit ---- */
+const mobileOk = v => /^(\+?91[\s-]?)?[6-9]\d{9}$/.test(String(v).replace(/[\s-]/g, ""));
 function validate(d) {
   const bad = [];
   ALL.forEach(f => {
     let ok = !f.req || filled(d[f.id]);
-    if (ok && f.id === "mobile" && d.mobile) ok = /^(\+?91[\s-]?)?[6-9]\d{9}$/.test(d.mobile.replace(/[\s-]/g, ""));
+    if (ok && f.type === "tel" && d[f.id]) ok = mobileOk(d[f.id]);
     document.querySelector(`[data-f="${f.id}"]`).classList.toggle("bad", !ok);
     if (!ok) bad.push(f);
   });
-  if (bad.length) { document.querySelector(`[data-f="${bad[0].id}"]`).scrollIntoView({ block: "center" }); }
+  if (bad.length) document.querySelector(`[data-f="${bad[0].id}"]`).scrollIntoView({ block: "center" });
   return bad;
 }
 async function send(d) {
@@ -260,21 +334,21 @@ async function send(d) {
     const db = await window.claude.use("db");
     if (!db) throw new Error("Saving isn't available here. Open this page while signed in to Claude.");
     try { await db.collection(FORM === "veg" ? "submissions" : FORM + "_submissions").add({ ...d, createdAt: new Date().toISOString() }); }
-    catch (e) { throw new Error(e?.code === "invalid_argument" ? "You don't have permission to save. Ask the owner to give you edit access." : e?.code === "quota_exceeded" ? "Storage is full. Ask the owner to export and clear old entries." : "Couldn't save. Check your connection and try again."); }
+    catch (e) { throw new Error(e?.code === "invalid_argument" ? "You don't have permission to save. Ask the owner to give you edit access." : e?.code === "quota_exceeded" ? "Storage is full. Ask the owner to export and clear old entries." : T("Couldn't save. Your answers are still here.")); }
   } else if (mode === "sheets") {
     await fetch(CONFIG.appsScriptUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...d, form: FORM }) });
   } else {
     const r = await fetch(API + "/api/submissions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ form: FORM, data: d }) });
-    if (!r.ok) { let m = "Couldn't save (error " + r.status + ")."; try { m = (await r.json()).error || m; } catch (e) {} throw new Error(m); }
+    if (!r.ok) { let m = T("Couldn't save (error {code}).", { code: r.status }); try { m = (await r.json()).error || m; } catch (e) {} throw new Error(m); }
   }
 }
 $("f").addEventListener("submit", async e => {
   e.preventDefault();
   const d = collect(), bad = validate(d);
-  if (bad.length) return say("Please fill: " + bad.map(f => f.label).join(", ") + ".", "e");
-  $("submit").disabled = true; say("Saving…");
-  try { await send(d); resetForm(); say("Saved. Entry for " + d.supplier + " (" + d.product + ") is recorded. You can start the next " + (FORM === "spices" ? "spice supplier." : "supplier."), "o"); window.scrollTo({ top: 0 }); }
-  catch (err) { say(err.message || "Couldn't save. Your answers are still here.", "e"); }
+  if (bad.length) return say(T("Please fill: {list}.", { list: bad.map(L).join(", ") }), "e");
+  $("submit").disabled = true; say(T("Saving…"));
+  try { await send(d); resetForm(); say(T("Saved. Entry for {supplier} ({product}) is recorded. You can start the next supplier.", { supplier: d.supplier, product: d.product }), "o"); window.scrollTo({ top: 0 }); }
+  catch (err) { say(err.message || T("Couldn't save. Your answers are still here."), "e"); }
   finally { $("submit").disabled = false; }
 });
 
@@ -290,35 +364,38 @@ $("tabList").addEventListener("click", () => show(true));
 /* ---- Submissions ---- */
 let rows = [], started = false;
 const val = (r, f) => { const v = r[f.id]; if (Array.isArray(v)) return v.join(", "); if (v === true) return "Yes"; if (v === false) return ""; return v ?? ""; };
+const shown = (r, f) => { const v = r[f.id]; if (Array.isArray(v)) return v.map(O).join(", "); if (v === true) return T("Yes"); if (typeof v === "string") return O(v); return val(r, f); };
+function listMsg(text) { $("listMsg").hidden = false; $("listMsg").textContent = text; }
 function draw() {
   const q = $("q").value.trim().toLowerCase();
   const list = rows.filter(r => !q || [r.product, r.supplier, r.city, r.supplier_location, r.state, r.employee_name].join(" ").toLowerCase().includes(q));
   $("count").textContent = rows.length ? "(" + rows.length + ")" : "";
   $("tbl").hidden = !list.length;
-  if (!rows.length) { $("listMsg").hidden = false; $("listMsg").textContent = "No submissions yet. They appear here as soon as someone submits."; }
-  else if (!list.length) { $("listMsg").hidden = false; $("listMsg").textContent = "Nothing matches that search."; }
+  if (!rows.length) listMsg(T("No submissions yet. They appear here as soon as someone submits."));
+  else if (!list.length) listMsg(T("Nothing matches that search."));
   else $("listMsg").hidden = true;
-  $("rows").innerHTML = list.map(r => `<tr data-id="${esc(r._id)}"><td data-l="Date">${esc(r.entry_date || (r.createdAt || "").slice(0, 10))}</td>` +
-    KIND.cols.map(([h, get, num]) => `<td data-l="${esc(h)}"${num ? ' class="num"' : ""}>${esc(get(r) ?? "")}</td>`).join("") + `</tr>`).join("");
+  $("rows").innerHTML = list.map(r => `<tr data-id="${esc(r._id)}"><td data-l="${esc(T("Date"))}">${esc(r.entry_date || (r.createdAt || "").slice(0, 10))}</td>` +
+    KIND.cols.map(([h, get, num]) => `<td data-l="${esc(T(h))}"${num ? ' class="num"' : ""}>${esc(get(r) ?? "")}</td>`).join("") + `</tr>`).join("");
 }
 $("q").addEventListener("input", draw);
 $("rows").addEventListener("click", e => {
   const tr = e.target.closest("tr"); if (!tr) return;
   const r = rows.find(x => String(x._id) === tr.dataset.id); if (!r) return;
   $("detail").hidden = false;
-  $("detail").innerHTML = `<h3>${esc(r.product)} — ${esc(r.supplier)}</h3><p style="margin:4px 0 0;color:var(--mute)">Submitted ${esc((r.createdAt || "").replace("T", " ").slice(0, 16))} by ${esc(r.employee_name)}</p>` +
-    S.map(s => `<h4>${esc(s.title)}</h4><dl>${ALL.filter(f => f.sec === s.id).map(f => `<dt>${esc(f.label)}${f.type === "n" && f.x ? " (" + esc(f.x) + ")" : ""}</dt><dd>${esc(val(r, f)) || "—"}</dd>`).join("")}</dl>`).join("");
+  $("detail").innerHTML = `<h3>${esc(r.product)} — ${esc(r.supplier)}</h3><p style="margin:4px 0 0;color:var(--mute)">${esc(T("Submitted {at} by {by}", { at: (r.createdAt || "").replace("T", " ").slice(0, 16), by: r.employee_name }))}</p>` +
+    S.map(s => `<h4>${esc(SEC(s))}</h4><dl>${ALL.filter(f => f.sec === s.id).map(f => `<dt>${esc(L(f))}${f.type === "n" && f.x ? " (" + esc(U(f.x)) + ")" : ""}</dt><dd>${esc(shown(r, f)) || "—"}</dd>`).join("")}</dl>`).join("");
   $("detail").scrollIntoView({ behavior: "smooth", block: "start" });
 });
+/* CSV stays in English so office spreadsheets get the same columns whatever language was used. */
 function csv() {
   const head = ["Submitted at", ...ALL.map(f => f.label + (f.type === "n" && f.x ? " (" + f.x + ")" : ""))];
   const q = v => /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
   return [head, ...rows.map(r => [r.createdAt || "", ...ALL.map(f => String(val(r, f)))])].map(l => l.map(q).join(",")).join("\n");
 }
 $("copyCsv").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(csv()); $("copyCsv").textContent = "Copied " + rows.length + " rows"; }
-  catch (e) { $("copyCsv").textContent = "Copy blocked by browser"; }
-  setTimeout(() => $("copyCsv").textContent = "Copy as CSV", 2500);
+  try { await navigator.clipboard.writeText(csv()); $("copyCsv").textContent = T("Copied {n} rows", { n: rows.length }); }
+  catch (e) { $("copyCsv").textContent = T("Copy blocked by browser"); }
+  setTimeout(() => $("copyCsv").textContent = T("Copy as CSV"), 2500);
 });
 $("dlCsv").addEventListener("click", () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv()], { type: "text/csv" }));
@@ -327,36 +404,38 @@ $("dlCsv").addEventListener("click", () => {
 
 async function startList() {
   if (started) return;
-  if (mode === "sheets") { $("listMsg").textContent = "Entries are saved to your Google Sheet. Open the sheet to see them."; return; }
+  if (mode === "sheets") { listMsg(T("Entries are saved to your Google Sheet. Open the sheet to see them.")); return; }
   if (mode === "server") {
     $("keyBox").hidden = false; $("dlCsv").hidden = false;
     try { $("adminPass").value = sessionStorage.getItem("blf-key") || ""; } catch (e) {}
-    $("listMsg").textContent = "Enter the admin key to see submissions.";
+    listMsg(T("Enter the admin key to see submissions."));
     if ($("adminPass").value) loadServer();
     return;
   }
   started = true;
+  listMsg(T("Loading submissions…"));
   const db = await window.claude.use("db");
-  if (!db) { $("listMsg").textContent = "Submissions can't be shown here. Open this page while signed in to Claude."; return; }
-  const timer = setTimeout(() => { $("listMsg").textContent = "Still loading — the saved entries can't be reached yet."; }, 10000);
+  if (!db) { listMsg("Submissions can't be shown here. Open this page while signed in to Claude."); return; }
+  const timer = setTimeout(() => listMsg("Still loading — the saved entries can't be reached yet."), 10000);
   db.collection(FORM === "veg" ? "submissions" : FORM + "_submissions").orderBy("createdAt", "desc").limit(1000).onSnapshot(snap => {
     if (!snap.metadata.fromCache) clearTimeout(timer);
     rows = snap.docs.map(d => ({ ...d.data(), _id: d.id })); draw();
-  }, () => { clearTimeout(timer); $("listMsg").hidden = false; $("listMsg").textContent = "Couldn't load submissions."; });
+  }, () => { clearTimeout(timer); listMsg("Couldn't load submissions."); });
 }
 async function loadServer() {
   const key = $("adminPass").value.trim(); if (!key) return;
-  $("listMsg").hidden = false; $("listMsg").textContent = "Loading…";
+  listMsg(T("Loading…"));
   try {
     const r = await fetch(API + "/api/submissions?form=" + FORM, { headers: { "x-admin-key": key } });
-    if (r.status === 401) throw new Error("Wrong admin key.");
-    if (!r.ok) throw new Error("Couldn't load (error " + r.status + ").");
+    if (r.status === 401) throw new Error(T("Wrong admin key."));
+    if (!r.ok) throw new Error(T("Couldn't load (error {code}).", { code: r.status }));
     rows = (await r.json()).map(x => ({ ...x.data, createdAt: x.created_at, _id: x.id }));
     try { sessionStorage.setItem("blf-key", key); } catch (e) {}
     started = true; draw();
-  } catch (e) { $("listMsg").textContent = e.message; }
+  } catch (e) { listMsg(e.message); }
 }
 $("loadList").addEventListener("click", loadServer);
+$("adminPass").addEventListener("keydown", e => { if (e.key === "Enter") loadServer(); });
 if (mode === "artifact") startList();
 }
 </script>

@@ -2,6 +2,8 @@
 
 Two sheets in one page: **Frozen vegetables** (default) and **Spices** (`?form=spices`), switched from the header. Field lists live in `public/fields.js` (vegetables) and `public/spice-fields.js` (spices); change them there and the form, server checks and CSV export all follow. Both are stored in one table, told apart by its `form` column.
 
+**English / मराठी** toggle at the top of the page (remembered on each phone; a link with `&lang=mr` opens in Marathi). Marathi text lives in `public/i18n.js`. Only labels are translated: saved answers, the admin list and CSV stay in English. When you add a field, add its Marathi label there too (missing ones show in English).
+
 ## Option A — Supabase (database) + Render (API) + Vercel (frontend)
 
 ### 1. Supabase

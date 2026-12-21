@@ -1,0 +1,153 @@
+/* Marathi text for the supplier sheets.
+   Only what people see is translated. Saved answers (options such as "Maharashtra", "Yes",
+   "Whole") stay in English, so the database, admin list and CSV look the same in either language.
+   ui:    page text, keyed by the English text ({n} etc. are filled in by the page)
+   opt:   choice labels, keyed by the stored English value
+   units: unit labels
+   veg / spices: s = section titles, f = field labels, keyed by id (see fields.js, spice-fields.js)
+   Anything missing here falls back to English. */
+window.I18N_MR = {
+  ui: {
+    "Frozen vegetables": "फ्रोझन भाज्या",
+    "Spices": "मसाले",
+    "Frozen vegetables supplier sheet": "फ्रोझन भाज्या पुरवठादार माहिती पत्रक",
+    "Spice supplier sheet": "मसाले पुरवठादार माहिती पत्रक",
+    "One entry for each supplier. Don't combine different suppliers in one entry. Your answers are saved as a draft on this device until you submit.":
+      "प्रत्येक पुरवठादारासाठी एक नोंद. वेगवेगळ्या पुरवठादारांची माहिती एकाच नोंदीत भरू नका. जमा करेपर्यंत तुमची उत्तरे या डिव्हाइसवर ड्राफ्ट म्हणून जतन राहतात.",
+    "One entry for each supplier and spice. Moisture, purity, cleaning, grinding and lab results drive the price, so fill the quality section carefully. Your answers are saved as a draft on this device until you submit.":
+      "प्रत्येक पुरवठादार आणि मसाल्यासाठी एक नोंद. आर्द्रता, शुद्धता, स्वच्छता, दळण आणि प्रयोगशाळा चाचण्यांचा किमतीवर मोठा परिणाम होतो, म्हणून गुणवत्ता विभाग काळजीपूर्वक भरा. जमा करेपर्यंत तुमची उत्तरे या डिव्हाइसवर ड्राफ्ट म्हणून जतन राहतात.",
+    "New entry": "नवीन नोंद",
+    "Submissions": "जमा नोंदी",
+    "{n} of {t} answered": "{t} पैकी {n} भरले",
+    "{k} of {n}": "{n} पैकी {k}",
+    "Clear form": "फॉर्म रिकामा करा",
+    "Tap again to clear": "पुन्हा दाबा",
+    "Form cleared.": "फॉर्म रिकामा केला.",
+    "Submit entry": "नोंद जमा करा",
+    "Required": "आवश्यक",
+    "Enter a valid 10-digit mobile number": "योग्य १० अंकी मोबाईल नंबर टाका",
+    "Select…": "निवडा…",
+    "10-digit mobile": "१० अंकी मोबाईल नंबर",
+    "Yes": "हो",
+    "No": "नाही",
+    "Please fill: {list}.": "कृपया भरा: {list}.",
+    "Saving…": "जतन करत आहे…",
+    "Saved. Entry for {supplier} ({product}) is recorded. You can start the next supplier.":
+      "जतन झाले. {supplier} ({product}) ची नोंद झाली. आता पुढील पुरवठादाराची नोंद सुरू करा.",
+    "Couldn't save. Your answers are still here.": "जतन करता आले नाही. तुमची उत्तरे इथेच आहेत.",
+    "Couldn't save (error {code}).": "जतन करता आले नाही (त्रुटी {code}).",
+    "Admin key (ADMIN_KEY on the server)": "ॲडमिन की",
+    "Load submissions": "नोंदी पहा",
+    "Search product, supplier, place, employee": "उत्पादन, पुरवठादार, ठिकाण, कर्मचारी शोधा",
+    "Copy as CSV": "CSV कॉपी करा",
+    "Download CSV": "CSV डाउनलोड करा",
+    "Copied {n} rows": "{n} नोंदी कॉपी केल्या",
+    "Copy blocked by browser": "ब्राउझरने कॉपी थांबवली",
+    "Loading submissions…": "नोंदी लोड होत आहेत…",
+    "Loading…": "लोड होत आहे…",
+    "Enter the admin key to see submissions.": "नोंदी पाहण्यासाठी ॲडमिन की टाका.",
+    "Wrong admin key.": "ॲडमिन की चुकीची आहे.",
+    "Couldn't load (error {code}).": "लोड करता आले नाही (त्रुटी {code}).",
+    "No submissions yet. They appear here as soon as someone submits.": "अजून नोंदी नाहीत. कोणी जमा केल्यावर त्या इथे दिसतील.",
+    "Nothing matches that search.": "या शोधाशी जुळणारे काही नाही.",
+    "Entries are saved to your Google Sheet. Open the sheet to see them.": "नोंदी तुमच्या Google Sheet मध्ये जतन होतात. त्या पाहण्यासाठी शीट उघडा.",
+    "Submitted {at} by {by}": "जमा: {at} · कर्मचारी: {by}",
+    "Date": "दिनांक",
+    "Product": "उत्पादन",
+    "Spice": "मसाला",
+    "Supplier": "पुरवठादार",
+    "Location": "ठिकाण",
+    "Ready stock (MT)": "तयार साठा (MT)",
+    "Whole ₹/kg": "अख्खा ₹/kg",
+    "Powder ₹/kg": "पावडर ₹/kg",
+    "Stock (MT)": "साठा (MT)",
+    "Employee": "कर्मचारी"
+  },
+  opt: {
+    "Yes": "हो", "No": "नाही",
+    "Maharashtra": "महाराष्ट्र", "Gujarat": "गुजरात", "Karnataka": "कर्नाटक", "Kerala": "केरळ",
+    "Madhya Pradesh": "मध्य प्रदेश", "Rajasthan": "राजस्थान", "Punjab": "पंजाब", "Uttar Pradesh": "उत्तर प्रदेश",
+    "Andhra Pradesh": "आंध्र प्रदेश", "Telangana": "तेलंगणा", "Tamil Nadu": "तमिळनाडू", "Other": "इतर",
+    "Direct farmers": "थेट शेतकरी", "APMC": "APMC (बाजार समिती)", "Aggregator": "ॲग्रीगेटर (माल गोळा करणारे)",
+    "Own farm": "स्वतःचे शेत", "Mixed": "मिश्र",
+    "Jan": "जाने", "Feb": "फेब्रु", "Mar": "मार्च", "Apr": "एप्रि", "May": "मे", "Jun": "जून",
+    "Jul": "जुलै", "Aug": "ऑग", "Sep": "सप्टें", "Oct": "ऑक्टो", "Nov": "नोव्हें", "Dec": "डिसें",
+    "Seasonal": "हंगामी", "Year-round": "वर्षभर",
+    "IQF": "IQF", "Block frozen": "ब्लॉक फ्रोझन", "Both": "दोन्ही",
+    "Ex-factory": "एक्स-फॅक्टरी", "Delivered": "पोहोच (डिलिव्हर्ड)",
+    "1 kg": "१ किलो", "2.5 kg": "२.५ किलो", "5 kg": "५ किलो", "10 kg": "१० किलो", "25 kg": "२५ किलो", "50 kg": "५० किलो", "Bulk": "बल्क",
+    "Whole": "अख्खा", "Powder": "पावडर", "Crushed": "भरडा"
+  },
+  units: { "days": "दिवस", "km": "किमी" },
+  veg: {
+    s: {
+      basic: "मूलभूत माहिती", raw: "कच्चा माल", processing: "प्रक्रिया", rate: "तयार मालाचा दर",
+      packaging: "पॅकेजिंग आणि प्रायव्हेट लेबल", logistics: "वाहतूक आणि स्टफिंग", availability: "उपलब्धता",
+      quality: "गुणवत्ता आणि कागदपत्रे", commercial: "अंतिम व्यावसायिक माहिती"
+    },
+    f: {
+      product: "उत्पादनाचे नाव", supplier: "पुरवठादार / कंपनीचे नाव", contact_person: "संपर्क व्यक्ती",
+      mobile: "मोबाईल नंबर", city: "गाव / शहर / जिल्हा", state: "राज्य", factory_location: "कारखाना / गोदामाचे ठिकाण",
+      raw_source: "कच्च्या भाज्या कुठून मिळतात?", raw_source_notes: "कच्च्या मालाच्या स्रोताचा तपशील",
+      raw_rate_kg: "कच्च्या मालाचा दर", raw_rate_mt: "कच्च्या मालाचा दर", raw_min_mt: "किमान उपलब्ध प्रमाण",
+      raw_max_mt: "कमाल उपलब्ध प्रमाण", raw_months: "उपलब्ध महिने", raw_supply_type: "हंगामी की वर्षभर?",
+      raw_continuous: "सतत पुरवठा करू शकतात का?",
+      own_factory: "स्वतःचा कारखाना आहे का?", freezing_type: "फ्रीझिंगचा प्रकार", proc_charge: "प्रक्रिया शुल्क",
+      sorting_charge: "वर्गीकरण आणि ग्रेडिंग शुल्क", washing_charge: "धुणे आणि स्वच्छता शुल्क", freezing_charge: "फ्रीझिंग शुल्क",
+      yield_pct: "कच्च्या मालापासून तयार माल (यील्ड)", proc_daily_mt: "दैनंदिन उत्पादन क्षमता", proc_monthly_mt: "मासिक उत्पादन क्षमता",
+      price_kg: "तयार मालाची किंमत", price_mt: "तयार मालाची किंमत", price_basis: "किमतीचा आधार",
+      incl_processing: "दरात प्रक्रिया समाविष्ट आहे का?", incl_packaging: "दरात पॅकेजिंग समाविष्ट आहे का?",
+      incl_gst: "दरात GST समाविष्ट आहे का?", incl_cold_storage: "कोल्ड स्टोरेज समाविष्ट आहे का?", rate_validity: "दर किती काळ वैध आहे?",
+      pack_sizes: "उपलब्ध पॅक आकार", pack_sizes_other: "इतर पॅक आकार", bulk_packing: "बल्क पॅकेजिंग उपलब्ध आहे का?",
+      own_brand: "स्वतःच्या ब्रँडचे पॅकेजिंग शक्य आहे का?", private_label: "बळीराजा फार्म फ्रेश प्रायव्हेट लेबल शक्य आहे का?",
+      print_charges: "छपाई आणि डिझाइन शुल्क", min_pack_order: "किमान पॅकेजिंग ऑर्डर", pack_lead_days: "पॅकेजिंगसाठी लागणारा वेळ",
+      cold_storage_location: "कोल्ड स्टोरेजचे ठिकाण", distance_km: "कारखान्यापासून स्टफिंग पॉइंटपर्यंत अंतर",
+      transport_mt: "वाहतूक शुल्क", loading_charges: "मजुरी / लोडिंग शुल्क", stuffing_factory: "कारखान्यात स्टफिंग होते का?",
+      stuffing_cold: "कोल्ड स्टोरेजमध्ये स्टफिंग होते का?", reefer: "रीफर कंटेनरची व्यवस्था करू शकतात का?",
+      mixed_veg: "एका कंटेनरमध्ये मिश्र भाज्या?", spice_combo: "मसाले + फ्रोझन भाज्या एकाच लोडमध्ये? (स्वतंत्र शिपिंग मंजुरी लागेल)",
+      ready_stock_mt: "सध्या तयार साठा", extra_stock_mt: "आणखी तयार करता येणारा साठा", daily_prod_mt: "दैनंदिन उत्पादन",
+      monthly_prod_mt: "मासिक उत्पादन", lead_days: "नवीन ऑर्डरसाठी लागणारा वेळ", supply_3m: "पुढील ३ महिने पुरवठा?",
+      supply_6m: "पुढील ६ महिने पुरवठा?", offseason: "ऑफ-सीझनमध्ये उपलब्धता?",
+      spec_available: "उत्पादन तपशील (स्पेसिफिकेशन) उपलब्ध आहे का?", coa: "COA उपलब्ध आहे का?", fssai: "FSSAI परवाना आहे का?",
+      fssai_no: "FSSAI परवाना क्रमांक", factory_details: "कारखान्याचा तपशील", traceability: "बॅच ट्रेसेबिलिटी आहे का?",
+      shelf_life: "शेल्फ लाइफ", storage_temp: "साठवण तापमान", sample_possible: "नमुना किंवा तपासणी शक्य आहे का?",
+      best_price: "वाटाघाटीनंतरची सर्वोत्तम किंमत", moq: "किमान ऑर्डर प्रमाण (MOQ)", payment_terms: "पेमेंट अटी",
+      advance: "आगाऊ रक्कम", credit: "उधारी (क्रेडिट) उपलब्ध", quotation_received: "पुरवठादाराचे कोटेशन मिळाले का?",
+      photos_received: "पुरवठादाराचे फोटो मिळाले का?", notes: "इतर नोंदी", employee_name: "कर्मचाऱ्याचे नाव",
+      entry_date: "दिनांक", signed: "ही माहिती पुरवठादाराकडून घेतली आहे याची मी खात्री देतो/देते"
+    }
+  },
+  spices: {
+    s: {
+      basic: "उत्पादनाचा तपशील", raw: "कच्चा माल", quality: "गुणवत्ता", processing: "प्रक्रिया",
+      finished: "तयार माल", packaging: "पॅकेजिंग आणि प्रायव्हेट लेबल", logistics: "वाहतूक आणि शिपमेंट", documents: "कागदपत्रे"
+    },
+    f: {
+      product: "मसाल्याचे नाव", spice_form: "अख्खा / पावडर / भरडा", origin: "मूळ ठिकाण",
+      supplier: "पुरवठादार / कंपनीचे नाव", contact_person: "संपर्क व्यक्ती", mobile: "संपर्क क्रमांक",
+      supplier_location: "पुरवठादाराचे ठिकाण (गाव / शहर / जिल्हा)", state: "राज्य",
+      farmgate_kg: "शेतावरील (फार्म-गेट) दर", mandi_kg: "मंडी दर", stock_mt: "सध्याचा साठा",
+      monthly_mt: "मासिक उपलब्धता", harvest_months: "काढणीचा हंगाम", variety: "मूळ ठिकाण आणि वाण",
+      moisture_pct: "आर्द्रता (ओलावा)", purity_pct: "शुद्धता", foreign_matter_pct: "बाह्य पदार्थ (कचरा)",
+      grade: "आकार / ग्रेड", colour: "रंग", aroma: "सुगंध", admixture: "भेसळ / मिश्रण",
+      aflatoxin: "अफ्लाटॉक्सिन चाचणी निकाल (लागू असल्यास)", pesticide: "कीटकनाशक अवशेष चाचणी निकाल",
+      micro: "सूक्ष्मजीव चाचणी निकाल (लागू असल्यास)",
+      cleaning_kg: "स्वच्छता शुल्क", sorting_kg: "वर्गीकरण आणि ग्रेडिंग शुल्क", grinding_kg: "दळण (ग्राइंडिंग) शुल्क",
+      steril_kg: "निर्जंतुकीकरण शुल्क (लागू असल्यास)", loss_pct: "प्रक्रियेतील घट", yield_pct: "तयार मालाचे उत्पादन (यील्ड)",
+      whole_price_kg: "अख्ख्या मसाल्याची किंमत", powder_price_kg: "पावडरची किंमत", exfactory_kg: "एक्स-फॅक्टरी किंमत",
+      delivered_kg: "पोहोच (डिलिव्हर्ड) किंमत", moq: "किमान ऑर्डर (MOQ)",
+      bag_sizes: "उपलब्ध पिशवी आकार", bag_sizes_other: "इतर पिशवी आकार", bulk_bags: "२५ किलो / ५० किलो बल्क पिशव्या?",
+      retail_packs: "१ किलो / ५ किलो रिटेल पॅक?", private_label: "प्रायव्हेट लेबल शक्य आहे का?", print_cost: "छपाई खर्च",
+      min_pack_order: "किमान पॅकेजिंग ऑर्डर", pack_material: "पॅकेजिंग साहित्य",
+      warehouse_location: "गोदामाचे ठिकाण", stuffing_location: "स्टफिंगचे ठिकाण", transport_charge: "वाहतूक शुल्क",
+      loading_labour: "लोडिंग मजुरी", container_capacity: "कंटेनर क्षमतेचा अंदाज",
+      mixed_spice: "मिश्र मसाले एकत्र लोड करता येतील का?", cargo_compat: "मिश्र मसाले आणि इतर माल एकत्र नेता येईल हे निश्चित केले का?",
+      dispatch_lead: "तयार साठा आणि पाठवणीसाठी लागणारा वेळ",
+      gst: "GST तपशील आहे का?", gstin: "GSTIN क्रमांक", fssai: "FSSAI परवाना (लागू असल्यास)?", fssai_no: "FSSAI परवाना क्रमांक",
+      spec_available: "उत्पादन तपशील (स्पेसिफिकेशन)?", coa: "COA?", nabl: "NABL प्रयोगशाळा अहवाल (लागू असल्यास)?",
+      phyto: "फायटोसॅनिटरी / फ्युमिगेशन आवश्यकता (लागू असल्यास)?", traceability: "ट्रेसेबिलिटी कागदपत्रे?",
+      notes: "इतर नोंदी", employee_name: "कर्मचाऱ्याचे नाव", entry_date: "दिनांक",
+      signed: "ही माहिती पुरवठादाराकडून घेतली आहे याची मी खात्री देतो/देते"
+    }
+  }
+};
